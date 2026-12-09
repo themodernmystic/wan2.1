@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "video_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duration": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "aspect_ratio": {
+      "type": "string"
+    },
+    "style": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "video_name",
+    "prompt"
+  ]
+}

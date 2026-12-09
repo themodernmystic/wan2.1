@@ -145,3 +145,7 @@ whose exact runtime contract isn't known in advance.
 `docker-compose.yml` is provided for local Docker-based development/testing
 (`docker compose up --build`) and as a reference for what env vars a
 production deploy needs.
+
+## Local workflow agent
+
+Use the [local workflow agent](tools/workflow_agent/README.md) to find a workflow, inspect its source fields and review a draft.

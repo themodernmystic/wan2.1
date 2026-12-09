@@ -1,0 +1,71 @@
+{
+  "project": "themodernmystic/wan2.1",
+  "workflows": [
+    {
+      "id": "video-brief",
+      "title": "Review a video production brief",
+      "purpose": "Validate a named video and its creative prompt before starting the fork's separate generation workflow.",
+      "keywords": [
+        "storyboard",
+        "render",
+        "footage",
+        "film",
+        "duration",
+        "aspect",
+        "ratio",
+        "video"
+      ],
+      "schema": "hermetica-synthetix/tools/workflow_agent/contracts/video-brief.json",
+      "sources": [
+        {
+          "path": "hermetica-synthetix/server/src/routes/functions/synthetix/generateVideo.ts",
+          "anchor": "!video_name || !prompt"
+        }
+      ],
+      "steps": [
+        "Check the scene, intended aspect ratio and shot duration.",
+        "Confirm production settings and provider availability before starting a render."
+      ],
+      "example": {
+        "video_name": "Paper landscape",
+        "prompt": "A slow camera movement over a handmade paper landscape.",
+        "duration": 6,
+        "aspect_ratio": "16:9"
+      }
+    },
+    {
+      "id": "campaign-inputs",
+      "title": "Review a creative campaign brief",
+      "purpose": "Check the name, goal, audience and platform choices for the fork's creative campaign workflow.",
+      "keywords": [
+        "marketing",
+        "copy",
+        "creative",
+        "brief",
+        "launch",
+        "campaign",
+        "editorial",
+        "audience"
+      ],
+      "schema": "hermetica-synthetix/tools/workflow_agent/contracts/campaign-inputs.json",
+      "sources": [
+        {
+          "path": "hermetica-synthetix/server/src/routes/functions/synthetix/generateCampaignKit.ts",
+          "anchor": "!campaign_name || !campaign_goal"
+        }
+      ],
+      "steps": [
+        "Name the offer and the audience for the campaign.",
+        "Review draft copy against the stated goal and platform."
+      ],
+      "example": {
+        "campaign_name": "Paper studio open day",
+        "campaign_goal": "Collect workshop enquiries",
+        "audience": "Local artists",
+        "platforms": [
+          "email"
+        ]
+      }
+    }
+  ]
+}

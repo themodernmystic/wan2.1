@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "campaign_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "campaign_goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "offer": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "tone": {
+      "type": "string"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cta": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "campaign_name",
+    "campaign_goal"
+  ]
+}
