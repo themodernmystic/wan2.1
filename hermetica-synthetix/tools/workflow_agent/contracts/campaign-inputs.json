@@ -3,29 +3,62 @@
   "properties": {
     "campaign_name": {
       "type": "string",
-      "minLength": 1
+      "maxLength": 160,
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "campaign_goal": {
       "type": "string",
-      "minLength": 1
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "offer": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 2400
     },
     "audience": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 400
+    },
+    "cta": {
+      "type": "string",
+      "maxLength": 220
     },
     "tone": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 120
+    },
+    "project_id": {
+      "type": "string",
+      "maxLength": 160
     },
     "platforms": {
       "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
       "items": {
-        "type": "string"
+        "enum": [
+          "facebook",
+          "instagram",
+          "twitter",
+          "linkedin",
+          "tiktok",
+          "email",
+          "press"
+        ]
       }
     },
-    "cta": {
-      "type": "string"
+    "launch_date": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date"
+        }
+      ]
     }
   },
   "required": [

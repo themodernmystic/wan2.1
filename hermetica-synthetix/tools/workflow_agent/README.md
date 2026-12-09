@@ -23,3 +23,5 @@ Optional semantic search uses the local CPU and a pinned Apache-2.0 MiniLM model
 uv run hermetica-synthetix/tools/workflow_agent/run.py fetch-model
 uv run --python 3.12 --with numpy==2.5.5 --with onnxruntime==1.32.0 --with tokenizers==0.23.3 hermetica-synthetix/tools/workflow_agent/run.py find --semantic "Review a video production brief"
 ```
+
+The `generate_campaign_kit` tool turns a campaign brief into editable copy for the selected channels. Install Node.js 22.18 or later alongside uv to use this tool. [Campaign kit examples and exports](../../docs/campaign-kits.md)

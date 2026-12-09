@@ -50,19 +50,20 @@
       "schema": "hermetica-synthetix/tools/workflow_agent/contracts/campaign-inputs.json",
       "sources": [
         {
-          "path": "hermetica-synthetix/server/src/routes/functions/synthetix/generateCampaignKit.ts",
-          "anchor": "!campaign_name || !campaign_goal"
+          "path": "hermetica-synthetix/server/src/lib/campaign.ts",
+          "anchor": "export function normalizeBrief"
         }
       ],
       "steps": [
-        "Name the offer and the audience for the campaign.",
-        "Review draft copy against the stated goal and platform."
+        "Review the offer, audience and selected channels.",
+        "Use generate_campaign_kit to create the draft, then edit and export the copy."
       ],
       "example": {
         "campaign_name": "Paper studio open day",
         "campaign_goal": "Collect workshop enquiries",
         "audience": "Local artists",
         "platforms": [
+          "linkedin",
           "email"
         ]
       }

@@ -149,3 +149,7 @@ production deploy needs.
 ## Local workflow agent
 
 Use the [local workflow agent](tools/workflow_agent/README.md) to find a workflow, inspect its source fields and review a draft.
+
+## Campaign kits
+
+Draft, edit and export campaign copy for seven channels on your own device. The same generator is available to the UI, command line and MCP clients. [Campaign kit guide](docs/campaign-kits.md)
