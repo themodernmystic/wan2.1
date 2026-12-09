@@ -6,7 +6,7 @@ import { composeCampaign } from '../server/src/lib/campaign.ts';
 
 const entry = fileURLToPath(new URL('../server/src/routes/functions/synthetix/generateCampaignKit.ts', import.meta.url));
 const edition = 'selfhost';
-const brief = { campaign_name: 'Paper studio', campaign_goal: 'Collect enquiries', platforms: ['linkedin', 'twitter', 'tiktok'] };
+const brief = { campaign_name: 'Paper studio', campaign_goal: 'Collect enquiries', launch_date: '2028-02-29', platforms: ['linkedin', 'twitter', 'tiktok'] };
 
 async function loadHandler() {
   const adapter = { name: 'function-test-adapter', setup(builder) {
@@ -101,6 +101,8 @@ test('native campaign handler validates previews and hosted responses before cre
   assert.equal(response.status, 200);
   assert.ok(response.data.campaign_id);
   assert.equal(response.data.kit.facebook_post, undefined);
+  const campaignRow = events.find(event => event.entity === 'Campaign' && event.action === 'create');
+  assert.equal(campaignRow.data.start_date, '2028-02-29T00:00:00.000Z');
   assert.ok(fixture.prompt.includes('linkedin_post') && !fixture.prompt.includes('facebook_post'));
   const created = events.filter(event => event.entity === 'GeneratedAsset' && event.action === 'create');
   assert.equal(created.length, 4);

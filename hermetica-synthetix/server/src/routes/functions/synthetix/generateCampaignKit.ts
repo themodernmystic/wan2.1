@@ -39,6 +39,12 @@ registerFunction('generateCampaignKit', async (req, res, base44) => {
     return;
   }
 
+  const startDate = new Date(launch_date || new Date().toISOString().slice(0, 10));
+  if (!Number.isFinite(startDate.getTime())) {
+    res.status(400).json({ success: false, error: 'Enter a valid launch date.' });
+    return;
+  }
+
   if (project_id) {
     const project = await base44.entities.RileyProject.get(project_id).catch(() => null);
     if (!project || (user.role !== 'admin' && project.created_by_id !== user.id)) {
@@ -152,7 +158,7 @@ Return JSON:
       core_message: campaign_goal,
       audience,
       channels: platforms,
-      start_date: launch_date || new Date().toISOString().split('T')[0],
+      start_date: startDate.toISOString(),
       asset_ids: []
     });
     campaignId = created.id;
